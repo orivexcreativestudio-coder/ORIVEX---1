@@ -986,7 +986,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
 
     fun previewVoicePreset(text: String, preset: VoicePreset) {
         viewModelScope.launch {
-            voiceEngine.speakPreview(text.ifBlank { "Good morning class! Welcome to ReelCraft Studio." }, preset)
+            voiceEngine.speakPreview(text.ifBlank { "Good morning class! Welcome to OrivexCreative Studio." }, preset)
                 .onSuccess { note -> postToast(note) }
                 .onFailure { err -> postToast(err.localizedMessage ?: "TTS unavailable") }
         }
@@ -1364,7 +1364,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
                 return@launch
             }
             VideoRenderEngine.saveToGallery(appContext, file, title)
-                .onSuccess { postToast("Saved to Movies/ReelCraft in your Gallery!") }
+                .onSuccess { postToast("Saved to Movies/OrivexCreative Studio in your Gallery!") }
                 .onFailure { err -> postToast("Gallery save failed: ${err.localizedMessage}") }
         }
     }

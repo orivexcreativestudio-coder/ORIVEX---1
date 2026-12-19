@@ -105,7 +105,7 @@ object VideoRenderEngine {
         val totalFrames = (totalDurationSec * fps).toInt().coerceAtLeast(fps)
 
         val exportDir = File(context.filesDir, "exports").apply { mkdirs() }
-        val safeTitle = project.title.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_').ifBlank { "reelcraft_video" }
+        val safeTitle = project.title.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_').ifBlank { "orivexcreative_studio_video" }
         val outputFile = File(exportDir, "${safeTitle}_${System.currentTimeMillis()}.mp4")
 
         val audioPcm: ShortArray? = if (config.includeAudio && project.audioClips.any { !it.muted && it.filePath != null }) {
@@ -1147,7 +1147,7 @@ object VideoRenderEngine {
                 put(MediaStore.Video.Media.DISPLAY_NAME, "${title.replace(Regex("[^a-zA-Z0-9_-]+"), "_")}.mp4")
                 put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/ReelCraft")
+                    put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/OrivexCreative Studio")
                     put(MediaStore.Video.Media.IS_PENDING, 1)
                 }
             }

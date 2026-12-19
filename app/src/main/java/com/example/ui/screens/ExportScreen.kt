@@ -326,7 +326,7 @@ fun ExportScreen(
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                             Button(
-                                onClick = { onSaveToGallery(last.file.absolutePath, activeProject?.title ?: "ReelCraft") },
+                                onClick = { onSaveToGallery(last.file.absolutePath, activeProject?.title ?: "OrivexCreative_Studio") },
                                 colors = ButtonDefaults.buttonColors(containerColor = StudioEmerald, contentColor = StudioObsidian),
                                 modifier = Modifier.weight(1f).height(48.dp)
                             ) {
@@ -344,7 +344,7 @@ fun ExportScreen(
                             }
                         }
                         Text(
-                            "Downloads MP4 directly to Movies/ReelCraft in your device Gallery.",
+                            "Downloads MP4 directly to Movies/OrivexCreative Studio in your device Gallery.",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

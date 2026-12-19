@@ -1,6 +1,7 @@
 package com.example.ai
 
 import android.util.Log
+import com.example.BuildConfig
 import com.example.data.ActionCue
 import com.example.data.AspectRatioOption
 import com.example.data.AudioClip
@@ -241,6 +242,13 @@ class AiStudioService {
     }
 
     private fun formatAiError(e: Exception): String {
+        if (isAppCheckError(e)) {
+            return if (BuildConfig.DEBUG) {
+                "Firebase App Check rejected this debug build. Install the signed Release APK for direct phone use, or register this device's debug token in Firebase Console → App Check."
+            } else {
+                "Firebase App Check verification failed. Confirm reCAPTCHA Enterprise is enabled for this Android package and your release SHA-1/SHA-256 fingerprints are registered in Firebase Console."
+            }
+        }
         val cause = e.cause
         return if (e is UnknownException && cause != null) {
             val causeType = cause.javaClass.simpleName
@@ -249,6 +257,16 @@ class AiStudioService {
         } else {
             e.localizedMessage ?: e.message ?: "AI request failed."
         }
+    }
+
+    private fun isAppCheckError(e: Throwable): Boolean {
+        var cur: Throwable? = e
+        while (cur != null) {
+            val msg = cur.message.orEmpty().lowercase()
+            if ("app check" in msg || "appcheck" in msg) return true
+            cur = cur.cause
+        }
+        return false
     }
 
     private suspend fun streamWithFallback(
@@ -514,7 +532,7 @@ class AiStudioService {
             }.joinToString("\n")
 
             val prompt = """
-                You are an AI Video Editing Assistant inside ReelCraft mobile video editor.
+                You are an AI Video Editing Assistant inside OrivexCreative Studio mobile video editor.
                 Translate the user's editing instruction into concrete editor commands.
                 Current project: "${project.title}"
                 Aspect ratio: ${project.aspectRatio.id}

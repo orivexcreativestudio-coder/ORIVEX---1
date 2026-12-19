@@ -1035,7 +1035,7 @@ private fun AiAssistantPanel(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("AI Video Editing Assistant", style = MaterialTheme.typography.titleSmall, color = AiViolet)
-        Text("Type any edit instruction and ReelCraft executes it directly on your timeline with full Undo support.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Type any edit instruction and OrivexCreative Studio executes it directly on your timeline with full Undo support.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         OutlinedTextField(
             value = input,
             onValueChange = onInputChange,

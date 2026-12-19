@@ -134,7 +134,7 @@ fun StudioDashboardScreen(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.img_studio_hero_1797687405350),
-                    contentDescription = "ReelCraft video studio atmosphere",
+                    contentDescription = "OrivexCreative Studio atmosphere",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )
@@ -187,9 +187,10 @@ fun StudioDashboardScreen(
                         .padding(16.dp)
                 ) {
                     Text(
-                        text = "ReelCraft Studio",
-                        style = MaterialTheme.typography.displaySmall,
-                        color = Color.White
+                        text = "OrivexCreative Studio",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = Color.White,
+                        maxLines = 2
                     )
                     Text(
                         text = "Direct scenes, voices, sound & timelines with zero limits.",

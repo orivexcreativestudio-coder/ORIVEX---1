@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "ReelCraft"
+rootProject.name = "OrivexCreative Studio"
 
 include(":app")

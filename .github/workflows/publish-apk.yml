@@ -1,4 +1,4 @@
-name: Publish Prebuilt APK
+name: Publish Prebuilt Release APK
 
 on:
   workflow_dispatch:
@@ -14,17 +14,18 @@ permissions:
 
 jobs:
   publish-apk:
-    name: Verify & Publish Prebuilt Debug APK
+    name: Verify & Publish Prebuilt Release APK
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate release tag and prebuilt APK
+      - name: Validate release tag and prebuilt release APK
+        id: verify
         env:
           RELEASE_TAG: ${{ inputs.release_tag }}
-          APK_PATH: apk-distribution/app-debug.apk
+          APK_PATH: apk-distribution/app-release.apk
         run: |
           if [ -z "$RELEASE_TAG" ]; then
             echo "::error::Release tag must not be empty (example: v1.0.0)."
@@ -32,7 +33,7 @@ jobs:
           fi
 
           if [ ! -f "$APK_PATH" ]; then
-            echo "::error::Required prebuilt APK is missing at $APK_PATH. This workflow does not compile or rebuild the app."
+            echo "::error::Required signed release APK is missing at $APK_PATH. This workflow does not compile, sign, or rebuild the app."
             exit 1
           fi
 
@@ -48,25 +49,24 @@ jobs:
           fi
 
           SHA256=$(sha256sum "$APK_PATH" | awk '{print $1}')
-          echo "Verified prebuilt APK: $APK_PATH ($FILE_SIZE bytes)"
+          echo "Verified prebuilt release APK: $APK_PATH ($FILE_SIZE bytes)"
           echo "SHA-256: $SHA256"
 
           echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
           echo "size=$FILE_SIZE" >> "$GITHUB_OUTPUT"
-        id: verify
 
-      - name: Create or update GitHub Release and upload app-debug.apk
+      - name: Create or update GitHub Release and upload app-release.apk
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.release_tag }}
-          name: "ReelCraft ${{ inputs.release_tag }} (Debug APK)"
+          name: "OrivexCreative Studio ${{ inputs.release_tag }}"
           body: |
-            Prebuilt Android **debug** APK for ReelCraft (`com.aistudio.applet.hxyhfj`).
+            Signed Android **Release** APK for OrivexCreative Studio (`com.aistudio.applet.hxyhfj`).
 
-            - **Asset:** `app-debug.apk`
+            - **Asset:** `app-release.apk`
             - **Size:** ${{ steps.verify.outputs.size }} bytes
             - **SHA-256:** `${{ steps.verify.outputs.sha256 }}`
-            - **Build type:** Debug (signed with standard Android debug key; not a release-signed Play Store build)
-          files: apk-distribution/app-debug.apk
+            - **App Check Provider:** reCAPTCHA Enterprise (for direct GitHub Releases installation)
+          files: apk-distribution/app-release.apk
           fail_on_unmatched_files: true
-          make_latest: true
+          make_latest: "true"

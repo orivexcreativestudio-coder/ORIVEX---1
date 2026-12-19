@@ -364,7 +364,7 @@ fun GeneratorScreen(
                         border = BorderStroke(1.dp, StudioOutline)
                     ) {
                         Text(
-                            text = "Honest engine note: ReelCraft produces real playable H.264/AAC MP4 videos offline using the Local Motion Renderer (animated parallax environments, consistent characters, synced voices, looping music & subtitles) or your attached gallery clips/photos. For photorealistic AI diffusion pixels, connect an optional free Self-Hosted Open-Source GPU Server (Wan 2.1, LTX-Video, CogVideoX, or SVD) — no paid API keys or subscriptions required.",
+                            text = "Honest engine note: OrivexCreative Studio produces real playable H.264/AAC MP4 videos offline using the Local Motion Renderer (animated parallax environments, consistent characters, synced voices, looping music & subtitles) or your attached gallery clips/photos. For photorealistic AI diffusion pixels, connect an optional free Self-Hosted Open-Source GPU Server (Wan 2.1, LTX-Video, CogVideoX, or SVD) — no paid API keys or subscriptions required.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(12.dp)

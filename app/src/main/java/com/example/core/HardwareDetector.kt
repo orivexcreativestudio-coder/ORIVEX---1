@@ -150,7 +150,7 @@ object HardwareDetector {
         ),
         ModelCapabilityItem(
             capability = "Music & Sound Effects Synthesizer",
-            activeEngine = "ReelCraft Procedural PCM Audio Engine",
+            activeEngine = "OrivexCreative Procedural PCM Audio Engine",
             status = "Active (Local)",
             runsOffline = true,
             note = "Generates royalty-free ambient music beds and SFX (door open, laughter, applause, footsteps, chime, whoosh) as real WAV tracks.",
