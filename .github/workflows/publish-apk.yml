@@ -1,0 +1,72 @@
+name: Publish Prebuilt APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag (e.g. v1.0.0)"
+        required: true
+        type: string
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-apk:
+    name: Verify & Publish Prebuilt Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate release tag and prebuilt APK
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          APK_PATH: apk-distribution/app-debug.apk
+        run: |
+          if [ -z "$RELEASE_TAG" ]; then
+            echo "::error::Release tag must not be empty (example: v1.0.0)."
+            exit 1
+          fi
+
+          if [ ! -f "$APK_PATH" ]; then
+            echo "::error::Required prebuilt APK is missing at $APK_PATH. This workflow does not compile or rebuild the app."
+            exit 1
+          fi
+
+          FILE_SIZE=$(stat -c%s "$APK_PATH")
+          if [ "$FILE_SIZE" -le 0 ]; then
+            echo "::error::$APK_PATH is empty (0 bytes)."
+            exit 1
+          fi
+
+          if ! unzip -tq "$APK_PATH"; then
+            echo "::error::$APK_PATH is not a valid ZIP/APK archive."
+            exit 1
+          fi
+
+          SHA256=$(sha256sum "$APK_PATH" | awk '{print $1}')
+          echo "Verified prebuilt APK: $APK_PATH ($FILE_SIZE bytes)"
+          echo "SHA-256: $SHA256"
+
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+          echo "size=$FILE_SIZE" >> "$GITHUB_OUTPUT"
+        id: verify
+
+      - name: Create or update GitHub Release and upload app-debug.apk
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: "ReelCraft ${{ inputs.release_tag }} (Debug APK)"
+          body: |
+            Prebuilt Android **debug** APK for ReelCraft (`com.aistudio.applet.hxyhfj`).
+
+            - **Asset:** `app-debug.apk`
+            - **Size:** ${{ steps.verify.outputs.size }} bytes
+            - **SHA-256:** `${{ steps.verify.outputs.sha256 }}`
+            - **Build type:** Debug (signed with standard Android debug key; not a release-signed Play Store build)
+          files: apk-distribution/app-debug.apk
+          fail_on_unmatched_files: true
+          make_latest: true
